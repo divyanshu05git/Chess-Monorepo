@@ -14,3 +14,8 @@ export const isSignedIn=()=>{
         return false;
     }
 }
+
+export const signOut = () => {
+  localStorage.removeItem(TOKEN);   // the same key your useSocket hook reads
+  localStorage.removeItem("user");
+};

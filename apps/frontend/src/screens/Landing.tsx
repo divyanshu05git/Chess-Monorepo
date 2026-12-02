@@ -2,11 +2,11 @@ import { useNavigate } from "react-router"
 import GoogleLoginButton from "../components/GoogleLoginButton";
 import { useState } from "react";
 import { WelcomeBadge } from "../components/WelcomeBadge";
-import { isSignedIn } from "../auth";
+import { isSignedIn,signOut } from "../auth";
 
 export const Landing=()=>{
     const navigate=useNavigate();
-    const [user] = useState(() => {
+    const [user,setUser] = useState(() => {
       const storedUser = localStorage.getItem("user");
       return storedUser ? JSON.parse(storedUser) : null;
     });
@@ -17,14 +17,27 @@ export const Landing=()=>{
       else navigate("/login", { state: { from: "/game" } });
     };
 
+    const handleLogout = () => {
+      signOut();
+      setUser(null);      
+    };
+
     return (
         <main className="min-h-screen bg-white text-[#171717]">
           <div className="absolute top-6 right-6 z-10">
-          {signedIn && user ? (
-            <WelcomeBadge name={user.name} avatar={user.avatar ?? user.picture} />
-          ) : (
-            <GoogleLoginButton />
-          )}
+            {signedIn ? (
+              <>
+                <WelcomeBadge name={user.name} avatar={user.avatar ?? user.picture} />
+                <button
+                  onClick={handleLogout}
+                  className="rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-100"
+                >
+                  Log out
+                </button>
+              </>
+            ) : (
+              <GoogleLoginButton />
+            )}
           </div>
       <div className="mx-auto flex min-h-screen max-w-6xl items-center px-6 py-12">
         <section className="grid w-full items-center gap-12 md:grid-cols-2 md:gap-20">
@@ -32,7 +45,7 @@ export const Landing=()=>{
           {/* Chessboard image */}
           <div className="mx-auto w-full max-w-[460px]">
             <img
-              src="/chessBoard.jpeg"
+              src="/chessBoard.png"
               alt="Chessboard ready for a game"
               className="aspect-square w-full rounded-md object-cover shadow-2xl"
             />
