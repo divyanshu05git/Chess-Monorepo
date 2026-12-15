@@ -10,6 +10,7 @@ import { GameOverCelebration ,type GameEnd} from "../components/GameOverCelebrat
 import {  INIT_GAME,MOVE,GAME_OVER,EXIT_GAME,JOIN_GAME,INIT_BOT_GAME } from "../components/Messages";
 import { ExitButton } from "../components/ExitButton";
 import { BotLevel, type BotLevelId } from "../components/BotLevels";
+import  {Connecting}  from "./Connecting";
 
 
 type AvatarProps={
@@ -203,7 +204,7 @@ export const GamePath = () => {
       }));
   }, [socket, gameId]);
 
-  if(!socket) return <div>Connecting.....</div>
+  if(!socket) return <Connecting />
 
   const topPlayer = myColor === "w" ? players.black : players.white;
   const bottomPlayer = myColor === "w" ? players.white : players.black;
@@ -254,22 +255,6 @@ return (
           </div>
         )}
         
-        {/* {!started && (
-          <button
-            onClick={handlePlayButton}
-            disabled={waiting}
-            className="w-full bg-[#81b64c] hover:bg-[#95c15f] disabled:hover:bg-[#81b64c] disabled:opacity-80 disabled:cursor-not-allowed font-bold text-2xl py-4 rounded-lg"
-          >
-            {waiting ? (
-              <span className="flex items-center justify-center gap-3">
-                <span className="w-6 h-6 border-4 border-white/40 border-t-white rounded-full animate-spin" />
-                Waiting for an opponent...
-              </span>
-            ) : (
-              "Play"
-            )}
-          </button>
-        )} */}
       </div>
 
       {!started && (
